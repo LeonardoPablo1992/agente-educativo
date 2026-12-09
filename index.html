@@ -175,6 +175,77 @@ section.block{padding:72px 0 0}
 .rdet ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .rdet li::marker{color:var(--sky)}
 
+
+/* analysis */
+.biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.biz .card{padding:20px}
+.biz h4{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2);margin-bottom:6px}
+.biz p,.biz li{font-size:14px;color:#2b3038}
+.biz ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.biz li::marker{color:var(--sky)}
+.biz .wide{grid-column:span 2}
+.lever{display:grid;grid-template-columns:28px 1fr;gap:10px;margin-top:8px;font-size:14px}
+.lever b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--sky-bg);color:var(--navy-3);font-size:13px}
+.risk-t{width:100%;border-collapse:collapse;font-size:14px}
+.risk-t th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);padding:6px 8px;border-bottom:2px solid var(--sky)}
+.risk-t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.risk-t tr:last-child td{border-bottom:0}
+.lv{font-size:11px;font-weight:800;border-radius:40px;padding:2px 8px}
+.lv.h{background:var(--bad-bg);color:var(--bad)}.lv.m{background:var(--warn-bg);color:var(--warn)}
+.mxw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.mxt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.mxt h3{font-size:20px;color:#212121}
+.seg{display:inline-flex;padding:3px;border-radius:40px;background:var(--soft)}
+.seg button{border:0;background:transparent;border-radius:40px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--fg-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.mx{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}
+.ylab,.xlab{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--fg-2)}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg)}
+.ylab b,.xlab b{font-size:13px;color:var(--fg)}
+.xlab{grid-column:2}
+.plot{position:relative;aspect-ratio:16/10;border-left:2px solid var(--fg);border-bottom:2px solid var(--fg);background:#fff}
+.plot::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.plot::after{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--line)}
+.qd{position:absolute;width:50%;height:50%;padding:10px 12px;font-size:12px;line-height:1.3;color:var(--fg-2);display:flex;flex-direction:column}
+.qd b{font-size:13px;color:var(--fg)}
+.qd.tl{left:0;top:0;background:var(--sky-bg)}.qd.tl b{color:var(--navy-3)}
+.qd.tr{left:50%;top:0}.qd.bl{left:0;top:50%;justify-content:flex-end}.qd.br{left:50%;top:50%;justify-content:flex-end}
+.dot{position:absolute;z-index:2;width:30px;height:30px;transform:translate(-50%,50%);border-radius:50%;border:2px solid #fff;background:#5f5f5f;color:#fff;font-size:12px;font-weight:800;cursor:pointer;transition:box-shadow .15s ease}
+.dot.prod{background:var(--sky)}
+.dot.prop{background:#fff;color:var(--purple);border:2px dashed var(--purple)}
+.dot:hover,.dot[aria-pressed="true"]{box-shadow:0 0 0 3px rgba(244,81,30,.4)}
+.mxleg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--fg-2);margin-top:10px}
+.mxleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.opp h3{font-size:19px;color:#212121;margin:6px 0 10px;line-height:1.25}
+.st{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:40px;padding:3px 9px}
+.st.prod{background:var(--sky-bg);color:var(--navy-3)}.st.prop{background:#f3e5f5;color:var(--purple)}
+.shift{display:grid;grid-template-columns:1fr 18px 1fr;gap:8px;margin-top:6px}
+.shift div{border-radius:8px;padding:10px 12px;font-size:14px;background:var(--soft)}
+.shift div.to{background:var(--sky-bg)}
+.shift small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);margin-bottom:2px}
+.shift div.to small{color:var(--navy-3)}
+.shift span.ar{align-self:center;color:var(--fg-3);text-align:center}
+.meters{display:grid;gap:8px;margin-top:14px}
+.meter{display:grid;grid-template-columns:70px 1fr 30px;gap:10px;align-items:center;font-size:12px;font-weight:500}
+.meter .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;border-radius:4px;background:#3d3d3d}
+.meter.imp .fill{background:var(--sky)}
+.meter output{text-align:right;font-weight:800}
+.quad{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--sky-bg);color:var(--navy-3);border-radius:4px;padding:4px 8px}
+.why{margin-top:12px;font-size:14px;color:#2b3038}
+.rank{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:26px 1fr 1fr 40px;gap:10px;align-items:center;border:0;background:transparent;padding:6px;border-radius:8px;cursor:pointer;text-align:left;font-size:13px}
+.rk:hover,.rk[aria-pressed="true"]{background:var(--soft)}
+.rk .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--sky);color:#fff}
+.rk .n.prop{background:#fff;color:var(--purple);border:2px dashed var(--purple)}
+.rk .tr{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.rk .fl{display:block;height:100%;border-radius:6px;background:var(--sky);transform-origin:left;animation:grow .8s ease}
+@keyframes grow{from{transform:scaleX(0)}}
+.rk output{font-weight:800;text-align:right}
+.hide{display:none!important}
+@media (max-width:900px){.biz{grid-template-columns:1fr}.biz .wide{grid-column:auto}.mxw{grid-template-columns:1fr}}
+@media (max-width:560px){.plot{aspect-ratio:1/1}.qd span{display:none}.shift{grid-template-columns:1fr}}
+
 footer{margin-top:72px;background:linear-gradient(160deg,#9b9b9b 0%,#8b8b8b 50%,#6e6e6e 100%);color:#fff;padding:48px 0}
 footer p{color:#f3f3f3;margin-top:6px}
 
@@ -192,7 +263,7 @@ footer p{color:#f3f3f3;margin-top:6px}
 <nav><div class="wrap">
   <a class="brand" href="#top">Agente educativo</a>
   <div class="links">
-    <a href="#objetivos">Objetivos</a><a href="#alcance">Alcance</a><a href="#parametros">Parámetros</a><a href="#casos">Casos de uso</a><a href="#demo">Demo WhatsApp</a><a href="#trayectoria">Trayectoria</a>
+    <a href="#objetivos">Objetivos</a><a href="#alcance">Alcance</a><a href="#parametros">Parámetros</a><a href="#casos">Casos de uso</a><a href="#analisis">Análisis</a><a href="#demo">Demo WhatsApp</a><a href="#trayectoria">Trayectoria</a>
   </div>
   <a class="brand" style="font-weight:700;font-size:14px" href="https://leonardopablo1992.github.io/leonardo-pablo-product-manager/">Portafolio ↗</a>
 </div></nav>
@@ -248,8 +319,51 @@ footer p{color:#f3f3f3;margin-top:6px}
   <div class="ucs" id="ucs"></div>
 </div></section>
 
+<section class="block" id="analisis"><div class="wrap">
+  <div class="head"><div><p class="over">05 · Análisis de producto y negocio</p><h2>Por qué vale la pena y qué hacer primero</h2></div><p>El caso de negocio del agente y la priorización de sus casos de uso, actuales y propuestos, en una matriz de impacto y esfuerzo.</p></div>
+  <div class="biz">
+    <div class="card"><h4>Problema de negocio</h4><p>La reprobación y la deserción se detectan al cierre del periodo, cuando ya no hay margen para actuar. Las coordinaciones no tienen capacidad para dar seguimiento uno a uno.</p></div>
+    <div class="card"><h4>Propuesta de valor</h4><p>Acompañamiento personal a cualquier hora, en el canal que el estudiante ya usa, con avisos proactivos a quien está en riesgo y derivación a personas cuando hace falta.</p></div>
+    <div class="card"><h4>Usuarios y compradores</h4><ul><li><b>Usa:</b> el estudiante.</li><li><b>Se beneficia:</b> coordinación académica y bienestar.</li><li><b>Decide y paga:</b> dirección académica y TI.</li></ul></div>
+    <div class="card"><h4>Palancas de valor</h4>
+      <div class="lever"><b>D</b><span><strong>Riesgo evitado:</strong> menos reprobación y deserción por detección temprana.</span></div>
+      <div class="lever"><b>C</b><span><strong>Capacidad liberada:</strong> menos consultas repetidas para coordinación.</span></div>
+      <div class="lever"><b>E</b><span><strong>Experiencia:</strong> respuesta inmediata y acompañamiento continuo.</span></div></div>
+    <div class="card"><h4>Estructura de costos</h4><ul><li>Equipo de producto y desarrollo.</li><li>Consumo de inferencia por conversación.</li><li>Licencias, WhatsApp y plataforma.</li><li>Sostenimiento: curaduría, QA y ajustes.</li></ul></div>
+    <div class="card"><h4>Métrica norte</h4><p style="font-size:18px;font-weight:800;color:#212121">% de estudiantes en riesgo contactados a tiempo</p><p class="muted" style="margin-top:6px">Acompañada de adopción semanal, resolución en primer contacto y satisfacción.</p></div>
+    <div class="card wide"><h4>Riesgos y mitigación</h4>
+      <table class="risk-t"><thead><tr><th>Riesgo</th><th>Nivel</th><th>Mitigación</th></tr></thead><tbody>
+        <tr><td>Datos académicos incompletos o desactualizados</td><td><span class="lv h">Alto</span></td><td>Validar fuentes con TI y mostrar la fecha de actualización.</td></tr>
+        <tr><td>Baja adopción del canal</td><td><span class="lv m">Medio</span></td><td>Campañas proactivas y presencia dentro del LMS.</td></tr>
+        <tr><td>Respuestas incorrectas o fuera de tono</td><td><span class="lv m">Medio</span></td><td>QA conversacional, guardrails y revisión de conversaciones.</td></tr>
+        <tr><td>Privacidad de datos personales</td><td><span class="lv h">Alto</span></td><td>Aviso de privacidad, mínimo de datos y proveedores declarados.</td></tr>
+      </tbody></table></div>
+    <div class="card"><h4>Decisión recomendada</h4><p>Escalar primero las ganancias rápidas en producción, invertir por fases en el aviso de riesgo y el tutor, y llevar a discovery el resumen para coordinación antes que la agenda de asesorías.</p></div>
+  </div>
+  <div class="card">
+    <div class="mxt"><h3>Matriz impacto × esfuerzo de casos de uso</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sample">Valoración ilustrativa</span><div class="seg" id="mxSeg"><button type="button" data-v="mx" aria-pressed="true">Matriz</button><button type="button" data-v="rk" aria-pressed="false">Ranking</button></div></div></div>
+    <div class="mxw">
+      <div>
+        <div class="rank hide" id="rank"></div>
+        <div class="mx" id="mxBox">
+          <div class="ylab"><span>bajo</span><b>Impacto</b><span>alto</span></div>
+          <div class="plot" id="plot">
+            <div class="qd tl"><b>Ganancias rápidas</b><span>Hacer primero</span></div>
+            <div class="qd tr"><b>Apuestas estratégicas</b><span>Planear por fases</span></div>
+            <div class="qd bl"><b>Mejoras puntuales</b><span>Si sobra capacidad</span></div>
+            <div class="qd br"><b>Evitar</b><span>No priorizar ahora</span></div>
+          </div>
+          <div class="xlab"><span>bajo</span><b>Esfuerzo</b><span>alto</span></div>
+        </div>
+        <div class="mxleg"><span><i style="background:var(--sky)"></i>En producción</span><span><i style="background:#fff;border:2px dashed var(--purple)"></i>Propuesto</span></div>
+      </div>
+      <div class="opp" id="opp" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="block" id="demo"><div class="wrap">
-  <div class="head"><div><p class="over">05 · Demo</p><h2>El agente en WhatsApp</h2></div><p>Conversaciones de ejemplo con una estudiante ficticia. También puedes escribir tu propia pregunta.</p></div>
+  <div class="head"><div><p class="over">06 · Demo</p><h2>El agente en WhatsApp</h2></div><p>Conversaciones de ejemplo con una estudiante ficticia. También puedes escribir tu propia pregunta.</p></div>
   <div class="demo">
     <div>
       <div class="scen" id="scen"></div>
@@ -267,7 +381,7 @@ footer p{color:#f3f3f3;margin-top:6px}
 </div></section>
 
 <section class="block" id="riesgo"><div class="wrap">
-  <div class="head"><div><p class="over">06 · Motor de riesgo</p><h2>Cómo decide a quién contactar</h2></div><p>Después de cada parcial, el agente calcula el nivel de riesgo y decide la acción. <span class="sample">Reglas de ejemplo</span></p></div>
+  <div class="head"><div><p class="over">07 · Motor de riesgo</p><h2>Cómo decide a quién contactar</h2></div><p>Después de cada parcial, el agente calcula el nivel de riesgo y decide la acción. <span class="sample">Reglas de ejemplo</span></p></div>
   <div class="risk">
     <div class="card"><h3 style="font-size:18px;color:var(--navy)">Calificaciones de una materia</h3>
       <div class="sl"><label for="p1">Parcial 1</label><input id="p1" type="range" min="0" max="10" step="0.1" value="8.5"><output id="o1">8.5</output></div>
@@ -285,7 +399,7 @@ footer p{color:#f3f3f3;margin-top:6px}
 </div></section>
 
 <section class="block" id="arquitectura"><div class="wrap">
-  <div class="head"><div><p class="over">07 · Arquitectura</p><h2>Cómo fluye una conversación</h2></div><p>Un orquestador entiende la intención y la pasa al agente especialista correcto, con datos del LMS y una salida a personas.</p></div>
+  <div class="head"><div><p class="over">08 · Arquitectura</p><h2>Cómo fluye una conversación</h2></div><p>Un orquestador entiende la intención y la pasa al agente especialista correcto, con datos del LMS y una salida a personas.</p></div>
   <div class="card"><div class="arch">
     <div class="stack"><div class="node"><b>Estudiante</b><small>pregunta o recibe un aviso</small></div></div>
     <div class="arr"></div>
@@ -298,7 +412,7 @@ footer p{color:#f3f3f3;margin-top:6px}
 </div></section>
 
 <section class="block" id="trayectoria"><div class="wrap">
-  <div class="head"><div><p class="over">08 · Trayectoria del producto</p><h2>Cómo se llegó hasta aquí</h2></div><p>Ocho etapas, del discovery a la expansión, con lo que se hizo, lo que se entregó y lo que se aprendió en cada una.</p></div>
+  <div class="head"><div><p class="over">09 · Trayectoria del producto</p><h2>Cómo se llegó hasta aquí</h2></div><p>Ocho etapas, del discovery a la expansión, con lo que se hizo, lo que se entregó y lo que se aprendió en cada una.</p></div>
   <div class="card">
     <div class="road" id="road"></div>
     <div class="rdet" id="rdet" aria-live="polite"></div>
@@ -418,6 +532,36 @@ function renderRoad(){while(road.firstChild)road.removeChild(road.firstChild);R.
   var r=R[rSel],d=$('rdet');while(d.firstChild)d.removeChild(d.firstChild);
   [['Qué se hizo',r[2]],['Entregables',r[3]],['Aprendizaje',r[4]]].forEach(function(x){var c=el('div');c.appendChild(el('h4','',x[0]));if(Array.isArray(x[1])){var ul=el('ul');x[1].forEach(function(t){ul.appendChild(el('li','',t))});c.appendChild(ul)}else c.appendChild(el('p','',x[1]));d.appendChild(c)})}
 renderRoad();
+
+/* ---------- analysis matrix ---------- */
+var O=[
+ ['Calificaciones',3.6,1.6,'prod','El estudiante escribe a coordinación para saber cómo va.','Consulta inmediata por materia y parcial.','Alto volumen de consultas y datos ya disponibles en el LMS.'],
+ ['Aviso de riesgo',4.7,3.4,'prod','El riesgo se descubre al cierre del periodo.','Aviso proactivo después de cada parcial.','Es el caso que más mueve la métrica norte; requiere reglas, campañas y datos confiables.'],
+ ['Tutor socrático',4.2,3.8,'prod','El estudiante busca respuestas sueltas en internet.','Repaso guiado con preguntas, sin dar la respuesta.','Alto valor pedagógico; exige diseño de prompts y QA cuidadoso.'],
+ ['Horarios de asesoría',3.4,1.8,'prod','Los horarios están dispersos por materia.','Horarios disponibles en una sola respuesta.','Bajo esfuerzo y conecta el aviso de riesgo con una acción concreta.'],
+ ['Calendario académico',2.6,1.2,'prod','Fechas en archivos distintos.','Fechas clave al instante.','Útil y barato, pero con impacto moderado.'],
+ ['Recordatorios',2.8,2.0,'prod','El estudiante olvida fechas y asesorías.','Avisos que el propio estudiante pide.','Refuerza la adopción del canal proactivo.'],
+ ['Derivación a bienestar',3.9,2.6,'prod','Señales de estrés que nadie detecta.','Derivación inmediata a una persona.','Impacto alto en la experiencia y en el riesgo; requiere protocolos claros.'],
+ ['Agendar asesorías',3.8,4.3,'prop','El estudiante ve horarios pero reserva en otro portal.','Reserva directa desde el chat.','Valor claro, pero exige integración de escritura con otro sistema.'],
+ ['Resumen para coordinación',4.3,2.9,'prop','Coordinación no ve a quién contactar primero.','Lista semanal de estudiantes en riesgo y su avance.','Multiplica el valor del aviso de riesgo con datos que ya existen.'],
+ ['Materiales personalizados',2.7,3.6,'prop','Materiales iguales para todos.','Recursos sugeridos según el tema donde falló.','Interesante, pero depende de etiquetar contenidos por tema.']];
+var oSel=1,mxMode='mx';
+function quad(o){return o[1]>=3?(o[2]<3?'Ganancia rápida':'Apuesta estratégica'):(o[2]<3?'Mejora puntual':'Evitar')}
+function renderMx(){
+  $('rank').classList.toggle('hide',mxMode!=='rk');$('mxBox').classList.toggle('hide',mxMode!=='mx');
+  var plot=$('plot');[].slice.call(plot.querySelectorAll('.dot')).forEach(function(n){n.remove()});
+  O.forEach(function(o,i){var b=el('button','dot '+o[3],String(i+1));b.type='button';b.style.left=((o[2]-.5)/5*100)+'%';b.style.bottom=((o[1]-.5)/5*100)+'%';b.title=o[0];b.setAttribute('aria-label',(i+1)+'. '+o[0]);b.setAttribute('aria-pressed',String(i===oSel));b.addEventListener('click',function(){oSel=i;renderMx()});plot.appendChild(b)});
+  var rk=$('rank');while(rk.firstChild)rk.removeChild(rk.firstChild);rk.appendChild(el('p','muted','Prioridad = impacto ÷ esfuerzo'));
+  var s=O.map(function(o,i){return {o:o,i:i,v:o[1]/o[2]}}).sort(function(a,b){return b.v-a.v}),mx=s[0].v;
+  s.forEach(function(x){var b=el('button','rk');b.type='button';b.setAttribute('aria-pressed',String(x.i===oSel));b.appendChild(el('span','n'+(x.o[3]==='prop'?' prop':''),String(x.i+1)));b.appendChild(el('span','',x.o[0]));var tr=el('span','tr');var f=el('span','fl');f.style.width=(x.v/mx*100)+'%';tr.appendChild(f);b.appendChild(tr);b.appendChild(el('output','',x.v.toFixed(1)));b.addEventListener('click',function(){oSel=x.i;renderMx()});rk.appendChild(b)});
+  var o=O[oSel],box=$('opp');while(box.firstChild)box.removeChild(box.firstChild);
+  box.appendChild(el('span','st '+o[3],o[3]==='prod'?'En producción':'Propuesto'));box.appendChild(el('h3','',(oSel+1)+'. '+o[0]));
+  var sh=el('div','shift');var a=el('div');a.appendChild(el('small','','Hoy'));a.appendChild(document.createTextNode(o[4]));sh.appendChild(a);sh.appendChild(el('span','ar','→'));var b2=el('div','to');b2.appendChild(el('small','','Con el agente'));b2.appendChild(document.createTextNode(o[5]));sh.appendChild(b2);box.appendChild(sh);
+  var ms=el('div','meters');[['imp','Impacto',o[1]],['','Esfuerzo',o[2]]].forEach(function(m){var r=el('div','meter'+(m[0]?' imp':''));r.appendChild(el('span','',m[1]));var tr=el('div','track');var fi=el('div','fill');fi.style.width=(m[2]/5*100)+'%';tr.appendChild(fi);r.appendChild(tr);r.appendChild(el('output','',m[2].toFixed(1)));ms.appendChild(r)});box.appendChild(ms);
+  box.appendChild(el('span','quad',quad(o)));box.appendChild(el('p','why',o[6]));
+}
+[].slice.call($('mxSeg').querySelectorAll('button')).forEach(function(b){b.addEventListener('click',function(){[].slice.call($('mxSeg').querySelectorAll('button')).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});mxMode=b.dataset.v;renderMx()})});
+renderMx();
 
 start('risk');
 })();
