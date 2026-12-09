@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente educativo · Demo de producto</title>
+<meta name="description" content="Agente educativo: objetivos, alcance, parámetros, trayectoria del producto y demo interactiva en WhatsApp. Datos ficticios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0369a1;--navy-2:#0284c7;--navy-3:#075985;--sky:#0ea5e9;--sky-bg:#e0f2fe;--soft:#f0f9ff;
+  --ok:#1b8a5a;--ok-bg:#e8f5ef;--warn:#a86a00;--warn-bg:#fdf3e0;--bad:#b3261e;--bad-bg:#fdecea;
+  --fg:#1a1d22;--fg-2:#525a66;--fg-3:#8a919b;--line:#e3e6ea;--r:16px;
+  --font:'Red Hat Display',system-ui,-apple-system,sans-serif;
+  --wa-bg:#efeae2;--wa-out:#d9fdd3;--wa-head:#075e54;--wa-green:#25d366;
+}
+*{box-sizing:border-box;font-family:var(--font)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--fg);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--navy-2)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.over{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-2)}
+.card{background:#fff;border:1px solid var(--sky-bg);border-radius:var(--r);box-shadow:0 2px 18px rgba(3,105,161,.07);padding:26px}
+.muted{color:var(--fg-3);font-size:13px}
+.sample{display:inline-block;font-size:12px;font-weight:500;color:var(--fg-2);border:1px dashed var(--fg-3);border-radius:40px;padding:2px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 20px;border-radius:40px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.wh{background:#fff;color:var(--navy)}.btn.wh:hover{background:var(--sky-bg)}
+.btn.gh{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:2px}
+.links a{color:var(--fg-2);text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.links a:hover{color:var(--navy);background:var(--soft)}
+
+.hero{background:linear-gradient(160deg,#0ea5e9 0%,#0284c7 45%,#0369a1 100%);color:#fff;padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero .over{color:#bae6fd}
+.hero h1{font-size:56px;line-height:1.03;font-weight:800;letter-spacing:-.02em;margin:12px 0 14px}
+.hero p.lead{font-size:19px;color:#f0f9ff;max-width:54ch}
+.hero .note{margin-top:18px;font-size:13px;color:#d7eefc}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hstat{background:rgba(255,255,255,.12);border-radius:var(--r);padding:18px}
+.hstat b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.hstat span{display:block;margin-top:4px;font-size:13px;color:#d7eefc}
+
+section.block{padding:72px 0 0}
+.head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:8px 40px;margin-bottom:26px}
+.head h2{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-.01em;margin-top:6px;line-height:1.15}
+.head p{color:var(--fg-2)}
+
+/* objectives */
+.obj{display:grid;grid-template-columns:1.1fr 1.9fr;gap:16px}
+.obj-main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.obj-main h3{font-size:22px;line-height:1.25;margin-top:8px}
+.obj-main p{color:#d7eefc;margin-top:10px}
+.obj-main .over{color:#bae6fd}
+.okr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.okr .card{padding:20px}
+.okr h4{font-size:16px;color:var(--navy);margin-bottom:6px}
+.okr p{font-size:14px;color:var(--fg-2)}
+.kpi{margin-top:10px;font-size:12px;font-weight:700;color:var(--navy-3);background:var(--sky-bg);border-radius:6px;padding:6px 10px;display:inline-block}
+
+/* scope */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scope h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.scope ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.scope li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px}
+.ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ic.in{background:var(--ok-bg);color:var(--ok)}.ic.out{background:var(--bad-bg);color:var(--bad)}
+.scope li small{display:block;color:var(--fg-3);font-size:13px}
+
+/* params */
+.params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.param{border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;padding:16px 18px;cursor:pointer;transition:border-color .15s ease}
+.param:hover{border-color:var(--sky)}
+.param[aria-expanded="true"]{border-color:var(--navy-2);box-shadow:inset 0 0 0 1px var(--navy-2)}
+.param .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2)}
+.param b{display:block;font-size:16px;margin-top:4px;color:var(--fg)}
+.param .v{display:none;margin-top:10px;font-size:14px;color:var(--fg-2)}
+.param[aria-expanded="true"] .v{display:block}
+.param .v code{font-family:var(--font);font-weight:700;color:var(--navy-3);background:var(--sky-bg);border-radius:4px;padding:1px 6px}
+
+/* use cases */
+.ucs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.uc{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;display:grid;gap:6px;align-content:start}
+.uc .tag{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:40px;padding:3px 9px;background:var(--sky-bg);color:var(--navy)}
+.uc .tag.pro{background:var(--ok-bg);color:var(--ok)}
+.uc h4{font-size:15px}
+.uc p{font-size:13px;color:var(--fg-2)}
+.uc button{justify-self:start;margin-top:4px;border:0;background:transparent;color:var(--navy-2);font-weight:700;font-size:13px;padding:0;cursor:pointer}
+.uc button:hover{text-decoration:underline}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
+.scen{display:grid;gap:8px}
+.scen button{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:14px;transition:border-color .15s ease,background-color .15s ease}
+.scen button:hover{border-color:var(--sky)}
+.scen button[aria-pressed="true"]{border-color:var(--navy-2);background:var(--soft)}
+.scen .e{width:34px;height:34px;border-radius:10px;background:var(--sky-bg);display:grid;place-items:center;font-size:17px}
+.scen b{display:block;font-size:15px}
+.scen small{color:var(--fg-3);font-size:12px}
+.scen .badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:40px;padding:3px 9px}
+.badge.in{background:var(--ok-bg);color:var(--ok)}.badge.out{background:var(--bad-bg);color:var(--bad)}.badge.pro{background:var(--sky-bg);color:var(--navy)}
+.phone{width:380px;max-width:100%;height:720px;border-radius:44px;background:#111;padding:12px;box-shadow:0 20px 60px rgba(3,105,161,.25);position:sticky;top:80px}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:var(--wa-bg)}
+.wa-head{background:var(--wa-head);color:#fff;display:flex;align-items:center;gap:10px;padding:34px 14px 12px}
+.wa-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#0ea5e9,#0369a1);display:grid;place-items:center;font-weight:800;font-size:15px}
+.wa-head b{display:block;font-size:15px}
+.wa-head small{font-size:12px;color:#cfe9e4}
+.wa-body{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:6px;background-color:var(--wa-bg);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.day{align-self:center;font-size:11px;background:#fff;color:#54656f;border-radius:8px;padding:4px 10px;margin:4px 0;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg{max-width:82%;padding:7px 10px 18px;border-radius:9px;font-size:14px;line-height:1.4;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;animation:pop .2s ease}
+@keyframes pop{from{transform:translateY(4px)}}
+.msg.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.msg.out{align-self:flex-end;background:var(--wa-out);border-top-right-radius:2px}
+.msg .t{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667781}
+.msg.out .t::after{content:" ✓✓";color:#53bdeb}
+.msg b{font-weight:700}
+.qr{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;max-width:90%}
+.qr button{border:0;background:#fff;color:#027eb5;font-weight:700;font-size:13px;border-radius:18px;padding:7px 12px;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.qr button:hover{background:#f5f5f5}
+.typing{align-self:flex-start;background:#fff;border-radius:9px;padding:10px 12px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa6ad;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.wa-foot{display:flex;gap:8px;padding:8px;background:#f0f2f5;align-items:center}
+.wa-foot input{flex:1;border:0;border-radius:22px;padding:10px 14px;font-size:14px;outline:none}
+.wa-foot button{width:42px;height:42px;border-radius:50%;border:0;background:var(--wa-head);color:#fff;font-size:16px;cursor:pointer;flex:none}
+.reset{margin-top:12px;border:0;background:transparent;color:var(--fg-2);font-weight:700;font-size:13px;cursor:pointer;padding:0}
+
+/* risk */
+.risk{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.sl{display:grid;grid-template-columns:90px 1fr 44px;gap:12px;align-items:center;margin-top:14px;font-size:14px}
+.sl input{accent-color:var(--navy-2)}
+.sl output{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.gauge{display:grid;gap:14px;align-content:center;text-align:center}
+.gauge .lvl{font-size:32px;font-weight:800}
+.gauge .avg{font-size:15px;color:var(--fg-2)}
+.gbar{display:grid;grid-template-columns:7fr 2fr 1fr;height:14px;border-radius:7px;overflow:hidden;position:relative}
+.gbar span:nth-child(1){background:#fca5a5}.gbar span:nth-child(2){background:#fcd34d}.gbar span:nth-child(3){background:#86efac}
+.gmark{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--fg);transform:translateX(-50%);transition:left .3s ease}
+.glab{display:flex;justify-content:space-between;font-size:11px;color:var(--fg-3)}
+.action{font-size:14px;background:var(--soft);border-radius:10px;padding:12px 14px;text-align:left}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 40px 1.1fr 40px 1.4fr 40px 1fr;align-items:center;gap:0}
+.node{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;text-align:center;font-size:14px}
+.node b{display:block;font-size:15px;color:var(--navy)}
+.node small{color:var(--fg-3);font-size:12px}
+.node.core{background:var(--navy);border-color:var(--navy);color:#fff}
+.node.core b{color:#fff}.node.core small{color:#d7eefc}
+.stack{display:grid;gap:8px}
+.arr{height:2px;background:var(--sky);position:relative;margin:0 4px}
+.arr::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--sky);border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.road::before{content:"";position:absolute;left:4%;right:4%;top:21px;height:3px;background:var(--sky-bg);border-radius:2px}
+.rs{position:relative;display:grid;justify-items:center;gap:8px;border:0;background:transparent;cursor:pointer;padding:0 4px;text-align:center}
+.rs .d{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--sky);display:grid;place-items:center;font-weight:800;color:var(--navy);position:relative;z-index:1;transition:background-color .15s ease}
+.rs[aria-pressed="true"] .d{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.rs b{font-size:13px;line-height:1.25;color:var(--fg)}
+.rs small{font-size:12px;color:var(--fg-3)}
+.rdet{margin-top:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+.rdet h4{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2);margin-bottom:6px}
+.rdet p,.rdet li{font-size:14px;color:#2b3038}
+.rdet ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.rdet li::marker{color:var(--sky)}
+
+footer{margin-top:72px;background:linear-gradient(160deg,#0ea5e9 0%,#0284c7 45%,#0369a1 100%);color:#fff;padding:48px 0}
+footer p{color:#d7eefc;margin-top:6px}
+
+@media (max-width:980px){.links{display:none}.ucs{grid-template-columns:1fr 1fr}.params{grid-template-columns:1fr 1fr}
+  .road{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}.road::before{display:none}}
+@media (max-width:900px){.hero .wrap,.head,.obj,.scope,.demo,.risk,.rdet{grid-template-columns:1fr}
+  .phone{position:static;margin:0 auto}.arch{grid-template-columns:1fr;gap:10px}.arr{width:2px;height:22px;margin:0 auto}.arr::after{right:-4px;top:auto;bottom:-2px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--sky);border-bottom:0}
+  .hero h1{font-size:42px}}
+@media (max-width:560px){.wrap{padding:0 16px}.ucs,.params,.okr{grid-template-columns:1fr}.head h2{font-size:27px}.phone{height:640px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Agente educativo</a>
+  <div class="links">
+    <a href="#objetivos">Objetivos</a><a href="#alcance">Alcance</a><a href="#parametros">Parámetros</a><a href="#casos">Casos de uso</a><a href="#demo">Demo WhatsApp</a><a href="#trayectoria">Trayectoria</a>
+  </div>
+  <a class="brand" style="font-weight:700;font-size:14px" href="https://leonardopablo1992.github.io/leonardo-pablo-product-manager/">Portafolio ↗</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="over">Caso de producto · Demo interactiva</p>
+    <h1>Agente educativo</h1>
+    <p class="lead">Un agente de IA que acompaña a cada estudiante durante su periodo académico: responde dudas, detecta riesgo de reprobar a tiempo y lo conecta con apoyo, dentro del LMS y en WhatsApp.</p>
+    <div class="cta">
+      <a class="btn wh" href="#demo">Probar la demo en WhatsApp</a>
+      <a class="btn gh" href="#trayectoria">Ver la trayectoria del producto</a>
+    </div>
+    <p class="note">Clon de referencia de un producto real, construido para mostrar su diseño. Todos los datos, nombres y conversaciones son ficticios.</p>
+  </div>
+  <div class="hstats">
+    <div class="hstat"><b>2 canales</b><span>LMS y WhatsApp</span></div>
+    <div class="hstat"><b>Reactivo + proactivo</b><span>responde y también inicia la conversación</span></div>
+    <div class="hstat"><b>Multiagente</b><span>un orquestador y agentes especialistas</span></div>
+    <div class="hstat"><b>Privacidad por diseño</b><span>cumplimiento de la LFPDPPP</span></div>
+  </div>
+</div></header>
+
+<main>
+<section class="block" id="objetivos"><div class="wrap">
+  <div class="head"><div><p class="over">01 · Objetivos</p><h2>Para qué existe el agente</h2></div><p>Un objetivo general y cuatro objetivos medibles, cada uno con el indicador que lo sigue.</p></div>
+  <div class="obj">
+    <div class="card obj-main"><p class="over">Objetivo general</p><h3>Que ningún estudiante en riesgo pase el periodo sin recibir apoyo a tiempo.</h3><p>El agente convierte los datos académicos que ya existen en acompañamiento personal, disponible a cualquier hora y en el canal que el estudiante ya usa.</p></div>
+    <div class="okr">
+      <div class="card"><h4>Adopción</h4><p>Que los estudiantes usen el agente como primer punto de contacto para dudas académicas.</p><span class="kpi">KPI · estudiantes activos por semana</span></div>
+      <div class="card"><h4>Detección temprana</h4><p>Identificar el riesgo académico después de cada parcial, no al final del periodo.</p><span class="kpi">KPI · % de estudiantes en riesgo contactados</span></div>
+      <div class="card"><h4>Resolución</h4><p>Resolver la mayoría de las consultas sin intervención humana, y derivar bien las demás.</p><span class="kpi">KPI · tasa de resolución en primer contacto</span></div>
+      <div class="card"><h4>Experiencia</h4><p>Que el estudiante sienta acompañamiento, no vigilancia: tono cercano y respuestas útiles.</p><span class="kpi">KPI · satisfacción por conversación</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="alcance"><div class="wrap">
+  <div class="head"><div><p class="over">02 · Alcance</p><h2>Qué hace y qué no hace</h2></div><p>Definir lo que queda fuera es tan importante como lo que entra: evita promesas que el producto no puede cumplir.</p></div>
+  <div class="scope">
+    <div class="card"><h3><span class="ic in">✓</span>Dentro del alcance</h3><ul id="scopeIn"></ul></div>
+    <div class="card"><h3><span class="ic out">✕</span>Fuera del alcance</h3><ul id="scopeOut"></ul></div>
+  </div>
+</div></section>
+
+<section class="block" id="parametros"><div class="wrap">
+  <div class="head"><div><p class="over">03 · Parámetros</p><h2>Cómo está configurado el agente</h2></div><p>Doce parámetros de diseño que definen su comportamiento, sus límites y cómo se mide.</p></div>
+  <div class="params" id="params"></div>
+</div></section>
+
+<section class="block" id="casos"><div class="wrap">
+  <div class="head"><div><p class="over">04 · Casos de uso</p><h2>Lo que puede hacer por un estudiante</h2></div><p>Casos reactivos, cuando el estudiante pregunta, y proactivos, cuando el agente inicia la conversación.</p></div>
+  <div class="ucs" id="ucs"></div>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+  <div class="head"><div><p class="over">05 · Demo</p><h2>El agente en WhatsApp</h2></div><p>Conversaciones de ejemplo con una estudiante ficticia. También puedes escribir tu propia pregunta.</p></div>
+  <div class="demo">
+    <div>
+      <div class="scen" id="scen"></div>
+      <p class="muted" style="margin-top:14px"><span class="sample">Datos ficticios</span> Las respuestas siguen un guion fijo para mostrar el comportamiento del agente.</p>
+    </div>
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="wa-head"><span class="wa-av">AE</span><div><b>Agente educativo</b><small id="waStatus">en línea</small></div></div>
+        <div class="wa-body" id="chat" aria-live="polite"></div>
+        <form class="wa-foot" id="waForm"><input id="waIn" type="text" placeholder="Escribe un mensaje" aria-label="Mensaje" autocomplete="off"><button type="submit" aria-label="Enviar">➤</button></form>
+      </div></div>
+      <div style="text-align:center"><button class="reset" id="reset" type="button">↺ Reiniciar conversación</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="riesgo"><div class="wrap">
+  <div class="head"><div><p class="over">06 · Motor de riesgo</p><h2>Cómo decide a quién contactar</h2></div><p>Después de cada parcial, el agente calcula el nivel de riesgo y decide la acción. <span class="sample">Reglas de ejemplo</span></p></div>
+  <div class="risk">
+    <div class="card"><h3 style="font-size:18px;color:var(--navy)">Calificaciones de una materia</h3>
+      <div class="sl"><label for="p1">Parcial 1</label><input id="p1" type="range" min="0" max="10" step="0.1" value="8.5"><output id="o1">8.5</output></div>
+      <div class="sl"><label for="p2">Parcial 2</label><input id="p2" type="range" min="0" max="10" step="0.1" value="6.2"><output id="o2">6.2</output></div>
+      <div class="sl"><label for="p3">Parcial 3</label><input id="p3" type="range" min="0" max="10" step="0.1" value="7.4"><output id="o3">7.4</output></div>
+      <p class="muted" style="margin-top:16px">Riesgo alto con promedio menor a 7, medio entre 7 y 8.9, bajo desde 9. Los tres parciales pesan igual.</p>
+    </div>
+    <div class="card gauge">
+      <div class="avg" id="avg"></div>
+      <div class="lvl" id="lvl"></div>
+      <div><div class="gbar"><span></span><span></span><span></span><i class="gmark" id="gmark"></i></div><div class="glab"><span>0</span><span>7</span><span>9</span><span>10</span></div></div>
+      <div class="action" id="act"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="arquitectura"><div class="wrap">
+  <div class="head"><div><p class="over">07 · Arquitectura</p><h2>Cómo fluye una conversación</h2></div><p>Un orquestador entiende la intención y la pasa al agente especialista correcto, con datos del LMS y una salida a personas.</p></div>
+  <div class="card"><div class="arch">
+    <div class="stack"><div class="node"><b>Estudiante</b><small>pregunta o recibe un aviso</small></div></div>
+    <div class="arr"></div>
+    <div class="stack"><div class="node"><b>WhatsApp</b><small>campañas y chat</small></div><div class="node"><b>LMS</b><small>chat dentro del aula</small></div></div>
+    <div class="arr"></div>
+    <div class="stack"><div class="node core"><b>Orquestador</b><small>intención, contexto y reglas</small></div><div class="node"><b>Especialistas</b><small>riesgo · tutor · asesorías · calendario</small></div></div>
+    <div class="arr"></div>
+    <div class="stack"><div class="node"><b>Datos académicos</b><small>calificaciones y horarios</small></div><div class="node"><b>Persona</b><small>coordinación o bienestar</small></div></div>
+  </div></div>
+</div></section>
+
+<section class="block" id="trayectoria"><div class="wrap">
+  <div class="head"><div><p class="over">08 · Trayectoria del producto</p><h2>Cómo se llegó hasta aquí</h2></div><p>Ocho etapas, del discovery a la expansión, con lo que se hizo, lo que se entregó y lo que se aprendió en cada una.</p></div>
+  <div class="card">
+    <div class="road" id="road"></div>
+    <div class="rdet" id="rdet" aria-live="polite"></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b style="font-size:20px">Leonardo Pablo · AI Product Manager</b>
+  <p>Caso de producto y demo construidos como parte de mi portafolio.</p>
+  <div class="cta" style="margin-top:18px"><a class="btn wh" href="https://leonardopablo1992.github.io/leonardo-pablo-product-manager/">Volver al portafolio</a><a class="btn gh" href="https://github.com/LeonardoPablo1992/agente-educativo">Repositorio</a></div>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+/* ---------- scope ---------- */
+var IN=[['Consultar calificaciones y promedio','por materia y por parcial'],['Detectar riesgo académico','después de cada parcial'],['Tutor socrático','guía al estudiante sin darle la respuesta'],['Mostrar horarios de asesoría','los espacios disponibles por materia'],['Fechas del calendario académico','parciales, entregas y cierres'],['Mensajes proactivos por WhatsApp','avisos de riesgo y recordatorios'],['Recursos de estudio','materiales del curso dentro del LMS'],['Derivar a una persona','coordinación académica o bienestar estudiantil']];
+var OUT=[['Agendar asesorías','solo muestra los horarios; la reserva la hace el estudiante'],['Trámites y pagos','se derivan a servicios escolares'],['Dar respuestas de exámenes o tareas','el tutor guía, no resuelve'],['Atención en crisis emocional','deriva de inmediato a bienestar estudiantil'],['Cambiar calificaciones o datos','solo consulta, nunca escribe en el sistema'],['Asesoría en materias sin espacios','no todas las materias tienen asesoría']];
+function li(list,cls,id){var ul=$(id);list.forEach(function(x){var l=el('li');l.appendChild(el('span','ic '+cls,cls==='in'?'✓':'✕'));var s=el('span');s.appendChild(document.createTextNode(x[0]));s.appendChild(el('small','',x[1]));l.appendChild(s);ul.appendChild(l)})}
+li(IN,'in','scopeIn');li(OUT,'out','scopeOut');
+
+/* ---------- params ---------- */
+var P=[
+ ['Identidad','Rol y personalidad','Acompañante académico cercano y claro. Se presenta como agente de IA, nunca finge ser una persona.'],
+ ['Voz','Tono','Cálido, breve y en segunda persona. Máximo <code>3 párrafos</code> por mensaje en WhatsApp.'],
+ ['Idioma','Idiomas','Español por defecto; responde en el idioma en que escribe el estudiante.'],
+ ['Canales','Dónde vive','Chat dentro del LMS y WhatsApp. El mismo contexto en ambos canales.'],
+ ['Datos','Fuentes','Calificaciones, calendario académico, horarios de asesoría y materiales del curso. Solo lectura.'],
+ ['Contexto','Memoria','Recuerda la conversación en curso y el estado académico del periodo, no datos personales fuera de lo necesario.'],
+ ['Límites','Guardrails','No da respuestas de exámenes, no opina de docentes, no promete cambios de calificación y no inventa datos que no tiene.'],
+ ['Personas','Escalamiento','Deriva a coordinación o a bienestar cuando detecta crisis, quejas formales o temas fuera de alcance.'],
+ ['Privacidad','Cumplimiento','Aviso de privacidad, institución como responsable de los datos, mínimo de datos necesarios y transferencias a proveedores de IA declaradas (LFPDPPP).'],
+ ['Proactividad','Reglas de campañas','Mensajes solo en horario escolar, con frecuencia máxima por semana y opción de dejar de recibirlos.'],
+ ['Calidad','Evaluación','Banco de preguntas de prueba por caso de uso, revisión de conversaciones reales y criterios de aceptación por historia.'],
+ ['Medición','Métricas','Tablero semanal de conversaciones, intenciones, resolución y avance de casos de uso.']];
+var pp=$('params');P.forEach(function(p,i){var b=el('button','param');b.type='button';b.setAttribute('aria-expanded',String(i<3));b.appendChild(el('span','k',p[0]));b.appendChild(el('b','',p[1]));var v=el('span','v');v.innerHTML=p[2];b.appendChild(v);b.addEventListener('click',function(){b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'))});pp.appendChild(b)});
+
+/* ---------- chat scripts ---------- */
+var S={
+ grades:{e:'📊',n:'Mis calificaciones',d:'Consulta por materia',b:'in',m:[['out','¿Cómo voy en Cálculo?'],['in','Hola, Ana 👋 Así vas en <b>Cálculo diferencial</b>:\n• Parcial 1: <b>8.5</b>\n• Parcial 2: <b>7.9</b>\nTu promedio parcial es <b>8.2</b>. Vas bien; el Parcial 3 es el 24 de noviembre.'],['qr',['Ver fechas','Repasar un tema']]]},
+ risk:{e:'🔔',n:'Aviso de riesgo',d:'El agente inicia la conversación',b:'pro',m:[['day','Mensaje proactivo'],['in','Hola, Ana. Soy tu Agente educativo 📚\nVi que en <b>Estadística</b> tu Parcial 2 fue <b>6.2</b>. Con eso estás en <b>riesgo medio</b> en la materia.\nTodavía hay tiempo de mejorar. ¿Cómo te puedo ayudar?'],['qr',['Ver asesorías','Repasar con el tutor','Ahora no']],['out','Ver asesorías'],['in','Estas son las asesorías de <b>Estadística</b> esta semana:\n• Martes 16:00 · Sala B-12\n• Jueves 12:00 · En línea\nYo no puedo reservar por ti: apártala en el portal de tu coordinación. ¿Te recuerdo el jueves a las 11:00?'],['qr',['Sí, recuérdame','No, gracias']]]},
+ tutor:{e:'🧠',n:'Tutor socrático',d:'Guía sin dar la respuesta',b:'in',m:[['out','Resuélveme la derivada de x² · sen(x)'],['in','Te ayudo a llegar tú misma 😉\nTienes dos funciones multiplicándose. ¿Qué regla de derivación se usa en ese caso?'],['out','¿La regla del producto?'],['in','¡Exacto! 🎯 La regla es: (f·g)\' = f\'·g + f·g\'\nSi f = x² y g = sen(x), ¿cuánto valen f\' y g\'?'],['out','f\' = 2x y g\' = cos(x)'],['in','Muy bien. Ahora solo sustituye en la fórmula. ¿Qué te queda?']]},
+ advising:{e:'🗓️',n:'Horarios de asesoría',d:'Muestra, no agenda',b:'in',m:[['out','Quiero una asesoría de Física'],['in','Estas son las asesorías de <b>Física I</b> disponibles:\n• Lunes 10:00 · Laboratorio 3\n• Miércoles 17:00 · En línea\nPara apartar tu lugar entra al portal de asesorías; yo solo puedo mostrarte los horarios.'],['out','¿Y de Historia del arte?'],['in','Esa materia no tiene asesorías programadas este periodo. Te sugiero escribirle a tu docente por el LMS o revisar los materiales del curso.']]},
+ calendar:{e:'📅',n:'Calendario académico',d:'Fechas clave',b:'in',m:[['out','¿Cuándo es el segundo parcial?'],['in','El <b>Parcial 2</b> es del <b>13 al 18 de octubre</b>.\nLa semana anterior se publican las guías en el LMS. ¿Quieres que te avise cuando estén disponibles?'],['qr',['Sí, avísame','No, gracias']]]},
+ wellbeing:{e:'💙',n:'Me siento abrumada',d:'Derivación a una persona',b:'out',m:[['out','Estoy muy estresada y siento que no voy a poder con la carrera'],['in','Gracias por contármelo, Ana. Lo que sientes es importante y no tienes que resolverlo sola.\nEl equipo de <b>Bienestar estudiantil</b> puede acompañarte de forma confidencial. ¿Quieres que te comparta cómo contactarlos ahora?'],['qr',['Sí, por favor','Prefiero después']],['out','Sí, por favor'],['in','Puedes escribirles o agendar una cita desde la sección Bienestar del portal. Si en algún momento te sientes en peligro, llama a los servicios de emergencia de tu localidad. Aquí sigo para lo académico cuando lo necesites.']]},
+ payments:{e:'💳',n:'Pagar colegiatura',d:'Fuera del alcance',b:'out',m:[['out','¿Me ayudas a pagar mi colegiatura?'],['in','Eso no lo puedo hacer yo 🙏 Los pagos y trámites los atiende <b>Servicios escolares</b>, en el portal de pagos o en ventanilla.\nEn lo que sí te ayudo: calificaciones, fechas, asesorías y repasar temas.']]}
+};
+var order=['risk','grades','tutor','advising','calendar','wellbeing','payments'];
+var chat=$('chat'),busy=false,queue=[],cur=null;
+function now(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function addMsg(dir,html){var m=el('div','msg '+dir);m.innerHTML=html;m.appendChild(el('span','t',now()));chat.appendChild(m);chat.scrollTop=chat.scrollHeight}
+function addQR(opts){var w=el('div','qr');opts.forEach(function(o){var b=el('button','',o);b.type='button';b.addEventListener('click',function(){w.remove();userSays(o)});w.appendChild(b)});chat.appendChild(w);chat.scrollTop=chat.scrollHeight}
+function play(steps){queue=queue.concat(steps);if(!busy)next()}
+function next(){
+  if(!queue.length){busy=false;$('waStatus').textContent='en línea';return}
+  busy=true;var s=queue.shift();
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(s[0]==='day'){chat.appendChild(el('div','day',s[1]));return next()}
+  if(s[0]==='qr'){addQR(s[1]);return next()}
+  if(s[0]==='out'){setTimeout(function(){addMsg('out',esc(s[1]));next()},reduce?0:450);return}
+  $('waStatus').textContent='escribiendo…';var ty=el('div','typing');ty.innerHTML='<i></i><i></i><i></i>';chat.appendChild(ty);chat.scrollTop=chat.scrollHeight;
+  setTimeout(function(){ty.remove();addMsg('in',s[1]);next()},reduce?0:Math.min(1600,500+s[1].length*6));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function start(k){queue=[];busy=false;clearChat();cur=k;markScen();chat.appendChild(el('div','day','Hoy'));play(S[k].m)}
+function clearChat(){while(chat.firstChild)chat.removeChild(chat.firstChild)}
+var FOLLOW={'Ver fechas':[['in','Próximas fechas:\n• Parcial 3: <b>24 de noviembre</b>\n• Entrega de proyecto final: <b>1 de diciembre</b>']],'Repasar un tema':[['in','¡Va! Dime el tema y lo repasamos paso a paso con preguntas, sin darte la respuesta directa 😉']],'Repasar con el tutor':[['in','Perfecto. ¿Qué tema de Estadística te costó más en el Parcial 2? Lo trabajamos con preguntas guía.']],'Ahora no':[['in','Sin problema. Aquí estaré cuando lo necesites 👋']],'Sí, recuérdame':[['in','Listo ✅ Te escribo el jueves a las 11:00 para recordarte la asesoría.']],'Sí, avísame':[['in','Listo ✅ Te aviso en cuanto las guías estén en el LMS.']],'No, gracias':[['in','De acuerdo. ¡Mucho éxito! 💪']],'Prefiero después':[['in','Está bien. Cuando quieras, escribe "bienestar" y te comparto el contacto.']],'Sí, por favor':[]};
+function userSays(t){
+  if(FOLLOW[t]&&t!=='Sí, por favor'){play([['out',t]].concat(FOLLOW[t]));return}
+  if(t==='Sí, por favor'){play([['out',t],S.wellbeing.m[4]]);return}
+  var q=t.toLowerCase(),k=null;
+  if(/calific|promedio|cómo voy|como voy|nota/.test(q))k='grades';
+  else if(/riesgo|reprob/.test(q))k='risk';
+  else if(/deriva|resuelve|ejercicio|tarea|explica|tutor/.test(q))k='tutor';
+  else if(/asesor/.test(q))k='advising';
+  else if(/parcial|fecha|calendario|cuándo|cuando/.test(q))k='calendar';
+  else if(/estres|estrés|ansie|triste|abrumad|dejar la carrera|bienestar/.test(q))k='wellbeing';
+  else if(/pag|colegiatura|beca|trámite|tramite/.test(q))k='payments';
+  if(k){var m=S[k].m.filter(function(s,i){return !(i===0&&s[0]==='out')&&s[0]!=='day'});cur=k;markScen();play([['out',t]].concat(m.slice(k==='risk'?0:0)))}
+  else play([['out',t],['in','Puedo ayudarte con calificaciones, fechas del calendario, horarios de asesoría y repasar temas con preguntas guía. ¿Con cuál empezamos?'],['qr',['Ver fechas','Repasar un tema']]]);
+}
+var scen=$('scen');
+order.forEach(function(k){var s=S[k];var b=el('button');b.type='button';b.dataset.k=k;b.appendChild(el('span','e',s.e));var x=el('span');x.appendChild(el('b','',s.n));x.appendChild(el('small','',s.d));b.appendChild(x);b.appendChild(el('span','badge '+s.b,s.b==='in'?'En alcance':s.b==='pro'?'Proactivo':'Fuera / deriva'));b.addEventListener('click',function(){start(k)});scen.appendChild(b)});
+function markScen(){[].slice.call(scen.querySelectorAll('button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===cur))})}
+$('waForm').addEventListener('submit',function(e){e.preventDefault();var v=$('waIn').value.trim();if(!v)return;$('waIn').value='';userSays(v)});
+$('reset').addEventListener('click',function(){start(cur||'risk')});
+
+/* ---------- use cases ---------- */
+var UC=[['Calificaciones','in','Consulta de calificaciones y promedio por materia y parcial.','grades'],['Aviso de riesgo','pro','Mensaje proactivo después de cada parcial a quien está en riesgo.','risk'],['Tutor socrático','in','Guía con preguntas para que el estudiante llegue a la respuesta.','tutor'],['Asesorías','in','Horarios disponibles por materia, sin reservar por el estudiante.','advising'],['Calendario','in','Fechas de parciales, entregas y cierres del periodo.','calendar'],['Recordatorios','pro','Avisos de fechas y asesorías que el estudiante pidió.','calendar'],['Bienestar','in','Detecta señales de estrés y deriva a una persona.','wellbeing'],['Fuera de alcance','in','Reconoce lo que no puede hacer y dice a dónde ir.','payments']];
+var ucs=$('ucs');UC.forEach(function(u){var c=el('div','uc');c.appendChild(el('span','tag'+(u[1]==='pro'?' pro':''),u[1]==='pro'?'Proactivo':'Reactivo'));c.appendChild(el('h4','',u[0]));c.appendChild(el('p','',u[2]));var b=el('button','','Verlo en WhatsApp →');b.type='button';b.addEventListener('click',function(){start(u[3]);$('demo').scrollIntoView({behavior:'smooth'})});c.appendChild(b);ucs.appendChild(c)});
+
+/* ---------- risk ---------- */
+function risk(){var a=+$('p1').value,b=+$('p2').value,c=+$('p3').value;$('o1').textContent=a.toFixed(1);$('o2').textContent=b.toFixed(1);$('o3').textContent=c.toFixed(1);
+  var avg=(a+b+c)/3,l,col,act;
+  if(avg<7){l='Riesgo alto';col='var(--bad)';act='<b>Acción:</b> mensaje proactivo hoy, horarios de asesoría y aviso a coordinación académica.'}
+  else if(avg<9){l='Riesgo medio';col='var(--warn)';act='<b>Acción:</b> mensaje proactivo con asesorías disponibles y repaso con el tutor socrático.'}
+  else{l='Riesgo bajo';col='var(--ok)';act='<b>Acción:</b> sin aviso; solo recordatorios de fechas si el estudiante los pidió.'}
+  $('avg').textContent='Promedio: '+avg.toFixed(1);$('lvl').textContent=l;$('lvl').style.color=col;$('act').innerHTML=act;$('gmark').style.left=(avg*10)+'%'}
+['p1','p2','p3'].forEach(function(id){$(id).addEventListener('input',risk)});risk();
+
+/* ---------- roadmap ---------- */
+var R=[
+ ['Discovery','Mes 1',['Entrevistas con áreas académicas, TI y operaciones.','Mapa de procesos y dolores del estudiante.'],['Fichas de dolores','Hipótesis de valor'],'El problema no era la falta de información, sino que nadie la convertía en una acción a tiempo.'],
+ ['Diseño','Mes 2',['Priorización de casos de uso con matriz impacto × esfuerzo.','Historias de usuario con criterios en Gherkin.'],['Backlog priorizado','Plantilla de historias'],'Definir lo que queda fuera del alcance ahorró semanas de discusión.'],
+ ['Privacidad','Mes 2–3',['Análisis de datos personales que usa el agente.','Aviso de privacidad y roles de responsable y encargado.'],['Aviso de privacidad','Matriz de datos'],'La privacidad se diseña al inicio; agregarla al final cuesta el doble.'],
+ ['Piloto','Mes 3–5',['Agente reactivo dentro del LMS.','Primeros casos: calificaciones, calendario y tutor.'],['Piloto en producción','Sprint Reviews ejecutivos'],'Los estudiantes preguntan distinto de como lo imagina el equipo.'],
+ ['QA conversacional','Mes 5–6',['Banco de preguntas de prueba por caso de uso.','Revisión de respuestas y ajuste de guardrails.'],['Guía de pruebas','Criterios de aceptación'],'Probar con preguntas reales vale más que cualquier demo.'],
+ ['Lanzamiento','Sep 2026',['Apertura a estudiantes.','Tablero semanal de conversaciones.'],['Producto en uso','Tablero de métricas'],'Medir desde el primer día permite corregir antes de que el problema crezca.'],
+ ['Proactivo','Oct 2026',['Campañas por WhatsApp y motor de riesgo.','El agente inicia la conversación.'],['Campañas activas','Reglas de riesgo'],'Ser proactivo cambia el producto: de responder dudas a prevenir reprobación.'],
+ ['Cierre y expansión','Nov–Dic 2026',['Cierre del piloto con aprendizajes e impacto.','Discovery de nuevas áreas y agentes.'],['Documento de cierre','Mapa de nuevas oportunidades'],'Un producto que demuestra valor abre la puerta a los siguientes.']];
+var road=$('road'),rSel=6;
+function renderRoad(){while(road.firstChild)road.removeChild(road.firstChild);R.forEach(function(r,i){var b=el('button','rs');b.type='button';b.setAttribute('aria-pressed',String(i===rSel));b.appendChild(el('span','d',String(i+1)));b.appendChild(el('b','',r[0]));b.appendChild(el('small','',r[1]));b.addEventListener('click',function(){rSel=i;renderRoad()});road.appendChild(b)});
+  var r=R[rSel],d=$('rdet');while(d.firstChild)d.removeChild(d.firstChild);
+  [['Qué se hizo',r[2]],['Entregables',r[3]],['Aprendizaje',r[4]]].forEach(function(x){var c=el('div');c.appendChild(el('h4','',x[0]));if(Array.isArray(x[1])){var ul=el('ul');x[1].forEach(function(t){ul.appendChild(el('li','',t))});c.appendChild(ul)}else c.appendChild(el('p','',x[1]));d.appendChild(c)})}
+renderRoad();
+
+start('risk');
+})();
+</script>
+</body>
+</html>
